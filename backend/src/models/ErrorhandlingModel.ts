@@ -1,0 +1,18 @@
+// MongoDB model for Error Handling
+import mongoose, { Schema, Document } from 'mongoose';
+
+export interface Errorhandling extends Document {
+  name: string;
+  description: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const ErrorhandlingSchema: Schema = new Schema({
+  name: { type: String, required: true },
+  description: { type: String, required: true }
+}, {
+  timestamps: true
+});
+
+export default mongoose.model<Errorhandling>('Errorhandling', ErrorhandlingSchema);
